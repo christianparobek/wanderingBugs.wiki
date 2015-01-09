@@ -10,6 +10,6 @@ First, find the reference genomes. I'm using:
 
 Fortunately, these references' chromosomes are broken up into short lines of text. Using a custom `python` script ([`fastqMaker.py`](https://github.com/christianparobek/wanderingBugs/blob/master/compareRefKmers/msBWTs/fastqMaker.py)), checking that these "reads" are of equal length, padding any short reads, and converting to `fastq` format.
 
-Next, I'm using the following command to create the msBWT datastructures:
+Next, I'm using the following command to create the msBWT data structures on Kure:
 
     bsub -n 8 -q idle -R "span[hosts=1]" msbwt cffq genome/ genome.fq.gz -p 8 -u
