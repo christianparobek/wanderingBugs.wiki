@@ -1,6 +1,15 @@
 Andrew has a tool [`fa2bwt.py`](https://github.com/andrewparkermorgan/snoop/blob/master/scripts/fa2bwt.py) that is supposed to make a msBWT from a fasta file (for example a reference genome). But sadly it doesn't work. So Andrew recommended converting fastq to fastq, then running `msbwt cffq`.
 
-First, download [`fastq_to_fastq.pl`](https://code.google.com/p/fasta-to-fastq/). Run this command on each of the reference genomes:
+First, find the reference genomes. I'm using:
 
-    perl fasta_to_fastq.pl reads.fasta > my_converted_fasta.fq
+* _P. falciparum_ 3D7 v9.3
+* _P. vivax_ Sal1 v10.0
+* _H. sapiens_ hg19
+* _A. dirus_ ????
+* _T. cruzi_ ????
 
+Fortunately, these references' chromosomes are broken up into short lines of text. Using a custom `python` script ([`fastqMaker.py`](https://github.com/christianparobek/wanderingBugs/blob/master/compareRefKmers/msBWTs/fastqMaker.py)), checking that these "reads" are of equal length, padding any short reads, and converting to `fastq` format.
+
+Next, I'm using the following command to create the msBWT datastructures:
+
+    bsub -n 8 -q idle -R "span[hosts=1]" msbwt cffq genome/ genome.fq.gz -p 8 -u
