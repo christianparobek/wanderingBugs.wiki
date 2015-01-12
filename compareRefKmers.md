@@ -4,8 +4,8 @@ First, find the reference genomes. I'm using:
 
 * _P. falciparum_ 3D7 v9.3
 * _P. vivax_ Sal1 v10.0
-* _H. sapiens_ hg19
-* _A. dirus_ ????
+* _H. sapiens_ hg19 - from KURE
+* [_A. dirus_ WRAIR v2.0](https://olive.broadinstitute.org/collections/anopheles.4)
 * _T. cruzi_ ????
 
 Fortunately, these references' chromosomes are broken up into short lines of text. Using a custom `python` script ([`fastqMaker.py`](https://github.com/christianparobek/wanderingBugs/blob/master/compareRefKmers/msBWTs/fastqMaker.py)), checking that these "reads" are of equal length, padding any short reads, and converting to `fastq` format.
