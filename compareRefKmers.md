@@ -6,10 +6,11 @@ First, find the reference genomes. I'm using:
 * _P. vivax_ Sal1 v10.0
 * _H. sapiens_ hg19 - from KURE
 * [_A. dirus_ WRAIR v2.0](https://olive.broadinstitute.org/collections/anopheles.4)
+* [_P. jirovecii_](http://www.ncbi.nlm.nih.gov/Traces/wgs/?val=CAKM01#contigs) - from [Cisse 2012](http://www.ncbi.nlm.nih.gov/pubmed/23269827)
 * _T. cruzi_ ????
 
-Fortunately, these references' chromosomes are broken up into short lines of text. Using a custom `python` script ([`fastqMaker.py`](https://github.com/christianparobek/wanderingBugs/blob/master/compareRefKmers/msBWTs/fastqMaker.py)), checking that these "reads" are of equal length, padding any short reads, and converting to `fastq` format.
+Fortunately, these references' chromosomes are broken up into short lines of text. Using a custom `python` script ([`fastqMaker.py`](https://github.com/christianparobek/wanderingBugs/blob/master/compareRefKmers/msBWTs/ref2fastq.py)), checking that these "reads" are of equal length, padding any short reads, making the sequence characters upper case, and converting to `fastq` format.
 
 Next, I'm using the following command to create the msBWT data structures on Kure:
 
-    bsub -n 8 -q idle -R "span[hosts=1]" msbwt cffq genome/ genome.fq.gz -p 8 -u
+    msbwt cffq genome/ genome.fq.gz -u
