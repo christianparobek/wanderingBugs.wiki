@@ -1,4 +1,4 @@
-Use `python/2.7.1` (at least for kmer_profile.py).
+Use `python/2.7.1` (at least for `kmer_profile.py`).
 
 Andrew has a tool [`fa2bwt.py`](https://github.com/andrewparkermorgan/snoop/blob/master/scripts/fa2bwt.py) that is supposed to make a msBWT from a fasta file (for example a reference genome). But sadly it doesn't work. So Andrew recommended converting fastq to fastq, then running `msbwt cffq`.
 
