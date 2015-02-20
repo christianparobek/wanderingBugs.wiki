@@ -17,8 +17,9 @@ Next, I'm using the following command to create the msBWT data structures on Kur
 
     msbwt cffq genome/ genome.fq.gz -u
 
-Next step is to use Andrew's `kmer_profile.py`. It requires several packages, including his `snoop` package and `MUSCython` (both initialized with an `__init__.py` file, as is apparently usual). Oddly enough, they're in my `~/lib/python2.7` directory, but that's not a part of my `PYTHONPATH`. Tried adding it, but no luck, so quick workaround is just putting these package dirs in same folder as `kmer_profile.py`. Now it works. Experimenting with settings:
+Next step is to use Andrew's `kmer_profile.py`. It requires several packages, including his `snoop` package and `MUSCython` (both initialized with an `__init__.py` file, as is apparently usual). Oddly enough, they're in my `~/lib/python2.7` directory, but that's not a part of my `PYTHONPATH`. Tried adding it, but no luck, so quick workaround is just putting these package dirs in same folder as `kmer_profile.py`. Now it works. Launched off a whole bunch of jobs using the [launcher.sh](https://github.com/christianparobek/wanderingBugs/blob/master/compareRefKmers/launcher.sh) script.
 
-    python kmer_profile.py -M msBWTs/PjCisse/ msBWTs/hg19/ -k 10 -N 10000000 -o pcpVShuman/out.txt
+Once these jobs finished several days later, I need a way of filtering out all the lines with a 0 in the PCP (first) column.
 
-Need to consider adding the `--unique` flag to cut this file size down a bit.
+    grep -v -P "\D\t0\t" * | sed 's/:/\t/' | sort -k3 -n -r > results.out
+
