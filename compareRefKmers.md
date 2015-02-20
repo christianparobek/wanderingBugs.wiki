@@ -22,4 +22,7 @@ Next step is to use Andrew's `kmer_profile.py`. It requires several packages, in
 Once these jobs finished several days later, I need a way of filtering out all the lines with a 0 in the PCP (first) column.
 
     grep -v -P "\D\t0\t" * | sed 's/:/\t/' | sort -k3 -n -r > results.out
+        # -P is perl regex, find lines with {non-digit}{tab}{0}{tab}
+        # sed replaces a colon with a tab
+        # finally, sort the results by the third column (PCP column), numerically, and in reverse order
 
